@@ -1,26 +1,45 @@
-import React from 'react';
-import { ReactLenis } from '@studio-freight/react-lenis';
-import Navbar from './components/Navbar';
+import { useRef } from 'react';
+import Nav from './components/Nav';
 import Hero from './components/Hero';
-import About from './components/About';
-import Services from './components/Services';
-import Footer from './components/Footer';
+import Terms from './components/Terms';
+import Week from './components/Week';
+import Manifesto from './components/Manifesto';
+import Fronts from './components/Fronts';
+import Story from './components/Story';
+import Process from './components/Process';
 import Testimonials from './components/Testimonials';
-import ScrollToTop from './components/ScrollToTop';
+import Booking from './components/Booking';
+import Faq from './components/Faq';
+import Close from './components/Close';
+import WhatsAppFloat from './components/WhatsAppFloat';
+import { usePageReveals, useSmoothScroll } from './lib/motion';
 
+// A ordem das seções é a ordem da história:
+// a dor, a semana que todo mundo conhece, a virada, para quem é,
+// quem atende, como funciona, o convite, as dúvidas e o fechamento.
 function App() {
+  const root = useRef(null);
+  useSmoothScroll();
+  usePageReveals(root);
+
   return (
-    <ReactLenis root options={{ lerp: 0.08, duration: 1.5, smoothTouch: true }}>
-      <main className="w-full overflow-hidden bg-brand-bg selection:bg-brand-accent selection:text-white">
-        <Navbar />
+    <div ref={root}>
+      <Nav />
+      <main>
         <Hero />
-        <Services />
-        <About />
+        <Terms />
+        <Week />
+        <Manifesto />
+        <Fronts />
+        <Story />
+        <Process />
         <Testimonials />
-        <Footer />
-        <ScrollToTop />
+        <Booking />
+        <Faq />
       </main>
-    </ReactLenis>
+      <Close />
+      <WhatsAppFloat />
+    </div>
   );
 }
 

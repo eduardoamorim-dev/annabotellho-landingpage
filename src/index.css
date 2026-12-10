@@ -1,33 +1,151 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap');
+@import '@fontsource-variable/geist/wght.css';
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  html.lenis {
+    scroll-behavior: auto;
+  }
+  /* O texto corrido cresce com a tela: 17px no celular, 20px em monitores grandes */
   body {
-    @apply antialiased text-brand-dark bg-brand-bg;
-    /* Granulação (Noise) para textura de "papel" */
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    @apply bg-brand-bg font-sans text-brand-dark antialiased;
+    font-size: clamp(1.0625rem, 0.96rem + 0.3vw, 1.25rem);
+    line-height: 1.6;
+  }
+  ::selection {
+    @apply bg-brand-dark text-brand-bg;
+  }
+  :focus-visible {
+    outline: 2px solid #cc4b3f;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }
 
-@layer utilities {
-  .font-serif {
-    font-family: 'Playfair Display', serif;
+@layer components {
+  /* Uma família só. A hierarquia vem de tamanho, peso e cor. */
+  .display {
+    @apply font-sans font-semibold leading-[1.04] tracking-[-0.035em];
+    text-wrap: balance;
   }
-  .font-sans {
-    font-family: 'Plus Jakarta Sans', sans-serif;
+  .display-xl {
+    font-size: clamp(2.6rem, 6.2vw, 7rem);
   }
-  
-  /* Utilitário para mascarar textos (efeito persiana) */
-  .clip-text {
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  .display-hero {
+    font-size: clamp(2.6rem, 5.4vw, 6rem);
+  }
+  .display-lg {
+    font-size: clamp(2.1rem, 4.3vw, 4.75rem);
+  }
+  .display-md {
+    font-size: clamp(1.45rem, 2vw, 2.1rem);
+    line-height: 1.15;
+    letter-spacing: -0.025em;
+  }
+  /* Frase de apoio: maior que o texto corrido, sem itálico */
+  .lead {
+    @apply font-medium tracking-[-0.02em];
+    font-size: clamp(1.3rem, 1.75vw, 1.9rem);
+    line-height: 1.28;
+    text-wrap: pretty;
+  }
+  /* Destaque dentro de um título: cor e marca-texto, na mesma fonte */
+  .mark {
+    @apply text-brand-green;
+    background: linear-gradient(transparent 64%, #d4e6c8 64%, #d4e6c8 93%, transparent 93%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+  .mark-plain {
+    @apply text-brand-green;
+  }
+  .mark-on-dark {
+    @apply text-brand-leaf;
+  }
+  .eyebrow {
+    @apply font-medium uppercase tracking-[0.18em];
+    font-size: clamp(0.72rem, 0.66rem + 0.14vw, 0.84rem);
+  }
+  .page {
+    @apply mx-auto w-full px-5 sm:px-8 lg:px-12 2xl:px-16;
+    max-width: 96rem;
+  }
+  /* Respiro vertical das seções, proporcional à tela */
+  .section {
+    padding-block: clamp(4.5rem, 8.5vw, 9rem);
+  }
+  .measure {
+    max-width: 34em;
+  }
+
+  /* Botão principal: a única coisa terracota da página */
+  .cta {
+    @apply inline-flex items-center justify-center gap-3 whitespace-nowrap rounded-full bg-brand-accent font-semibold text-white;
+    padding: 1em 1.75em;
+    font-size: clamp(1rem, 0.94rem + 0.2vw, 1.15rem);
+    box-shadow: 0 10px 24px -14px rgba(204, 75, 63, 0.9);
+    transition:
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+  .cta:hover {
+    background-color: #b23e33;
+    box-shadow: 0 14px 28px -14px rgba(204, 75, 63, 1);
+  }
+  .cta svg {
+    transition: transform 0.25s ease;
+  }
+  .cta:hover svg:last-child {
+    transform: translateX(4px);
+  }
+
+  .link-quiet {
+    @apply font-medium underline decoration-brand-dark/30 decoration-1 underline-offset-[6px] transition-colors hover:decoration-brand-dark;
   }
 }
 
-/* Scrollbar invisível mas funcional */
-::-webkit-scrollbar {
-  width: 0px;
-  background: transparent;
+/* A máscara da animação de títulos não pode cortar g, ç, p, j */
+.split-line-mask {
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+
+/* Faixa de termos em movimento */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 56s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* No celular o gráfico encolhe; as legendas crescem para continuar legíveis */
+@media (max-width: 640px) {
+  .week-chart text {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }
